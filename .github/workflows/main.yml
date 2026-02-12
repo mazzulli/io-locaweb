@@ -1,0 +1,20 @@
+name: Deploy via ftp
+on:
+  push:
+    branches:
+      - main  # Certifique-se de que este é o nome da sua branch principal
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: FTP Deploy Locaweb
+      uses: locaweb/ftp-deploy@1.0.0
+      with:
+        host: ${{ secrets.HOST }} 
+        user: ${{ secrets.USER }}
+        password: ${{ secrets.PASS }}
+        localDir: "dist" # Certifique-se de que sua pasta de build se chama dist
