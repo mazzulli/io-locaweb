@@ -17,4 +17,4 @@ jobs:
         host: ${{ secrets.HOST }} 
         user: ${{ secrets.USER }}
         password: ${{ secrets.PASS }}
-        localDir: "dist" # Certifique-se de que sua pasta de build se chama dist
+        localDir: "public_html"
